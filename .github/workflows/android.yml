@@ -6,6 +6,9 @@ on:
     tags: ['v*']
   pull_request:
 
+env:
+  GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false
+
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
@@ -23,12 +26,16 @@ jobs:
         run: |
           echo 'openweathermap.key=${{ secrets.OWM_KEY }}' > app/local.properties
           echo 'weatherapi.key=${{ secrets.WEATHERAPI_KEY }}' >> app/local.properties
+          echo 'sdk.dir=/usr/local/lib/android/sdk' >> app/local.properties
 
       - name: Grant execute permission
         run: chmod +x gradlew
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest --info
+        run: ./gradlew testDebugUnitTest
 
       - name: Upload test reports
         uses: actions/upload-artifact@v4
@@ -54,9 +61,13 @@ jobs:
         run: |
           echo 'openweathermap.key=${{ secrets.OWM_KEY }}' > app/local.properties
           echo 'weatherapi.key=${{ secrets.WEATHERAPI_KEY }}' >> app/local.properties
+          echo 'sdk.dir=/usr/local/lib/android/sdk' >> app/local.properties
 
       - name: Grant execute permission
         run: chmod +x gradlew
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
       - name: Assemble debug
         run: ./gradlew assembleDebug
@@ -85,6 +96,13 @@ jobs:
         run: |
           echo 'openweathermap.key=${{ secrets.OWM_KEY }}' > app/local.properties
           echo 'weatherapi.key=${{ secrets.WEATHERAPI_KEY }}' >> app/local.properties
+          echo 'sdk.dir=/usr/local/lib/android/sdk' >> app/local.properties
+
+      - name: Grant execute permission
+        run: chmod +x gradlew
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
       - name: Decode keystore
         run: |
