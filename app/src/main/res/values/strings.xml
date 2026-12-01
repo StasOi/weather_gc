@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">Weather</string>
+
+    <!-- Navigation -->
+    <string name="nav_now">Сейчас</string>
+    <string name="nav_sources">Источники</string>
+    <string name="nav_about">О приложении</string>
+
+    <!-- NOW screen -->
+    <string name="chip_locations">Локации</string>
+    <string name="chip_refresh">Обновить</string>
+    <string name="feels_like">Ощущается как %1$s°</string>
+    <string name="intensity_format">%1$.1f мм/ч</string>
+    <string name="probability_format">%d%%</string>
+    <string name="no_precipitation">Осадков не ожидается</string>
+    <string name="precipitation_interval_format">Осадки %1$s с %2$s до %3$s, пик около %4$s</string>
+    <string name="wind_format">%1$s м/с</string>
+    <string name="humidity_format">%d%%</string>
+    <string name="pressure_format">%1$d мм рт. ст.</string>
+    <string name="sources_disagree">Источники расходятся: %1$s – %2$s</string>
+    <string name="data_from_format">Данные от %1$s</string>
+    <string name="offline_no_data">Нет данных от источников</string>
+    <string name="loading">Загрузка…</string>
+    <string name="update_available">Доступно обновление</string>
+    <string name="download_update">Скачать</string>
+    <string name="cancel">Отмена</string>
+    <string name="install">Установить</string>
+
+    <!-- Sources screen -->
+    <string name="warm_up_banner">Метрики точности собираются. Период «разогрева».</string>
+    <string name="source_status_ok">OK</string>
+    <string name="source_status_stale">Данные устарели</string>
+    <string name="source_status_error">Ошибка</string>
+    <string name="source_status_disabled">Отключён</string>
+    <string name="source_status_no_key">Нужен ключ</string>
+    <string name="source_last_data">Данные от %1$s</string>
+    <string name="source_never_used">Не использовался</string>
+    <string name="weight_format">Вес: %d%%</string>
+    <string name="brier_format">Brier: %s</string>
+    <string name="mae_format">MAE: %s°</string>
+    <string name="hit_rate_format">Hit rate: %d%%</string>
+
+    <!-- About screen -->
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_description">Агрегированный прогноз осадков с оценкой точности источников.\n\nБез аналитики и трекеров.\nКоординаты округляются перед отправкой.</string>
+    <string name="about_check_updates">Проверить обновления</string>
+    <string name="about_update_checked">Обновлено до %1$s</string>
+    <string name="about_update_no_new">Нет обновлений</string>
+    <string name="about_update_error">Ошибка проверки</string>
+    <string name="about_accumulation_progress">Накопление: %1$d/%2$d</string>
+
+    <!-- Locations -->
+    <string name="location_search_hint">Поиск города…</string>
+    <string name="location_my_location">Моя локация</string>
+    <string name="location_current">●</string>
+    <string name="location_delete">Удалить</string>
+    <string name="location_not_found">Ничего не найдено</string>
+    <string name="location_permission_denied">Доступ к геолокации запрещён</string>
+
+    <!-- Widget -->
+    <string name="widget_no_data">Нет данных</string>
+
+    <!-- Errors -->
+    <string name="error_location_required">Сначала выберите локацию</string>
+    <string name="undo">Отменить</string>
+</resources>
