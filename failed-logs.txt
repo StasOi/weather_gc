@@ -1,0 +1,255 @@
+assemble	UNKNOWN STEP	﻿2026-12-01T12:49:04.9439734Z Current runner version: '2.338.2'
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9467689Z ##[group]Runner Image Provisioner
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9468698Z Hosted Compute Agent
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9469330Z Version: 20261111.635
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9470024Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9471055Z Build Date: 2026-11-11T01:49:01Z
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9471795Z Worker ID: {0062f885-8d36-4d89-b6bc-a4322d53bd9e}
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9472554Z Region: westus
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9473127Z Cloud: Azure
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9473723Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9475305Z ##[group]Operating System
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9476011Z Ubuntu
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9476612Z 26.04.1
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9477171Z LTS
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9477734Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9478361Z ##[group]Runner Image
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9479024Z Image: ubuntu-26.04
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9479661Z Version: 20261122.9.1
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9481181Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9483256Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9484241Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9485571Z ##[group]GITHUB_TOKEN Permissions
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9487891Z Contents: read
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9488651Z Metadata: read
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9489249Z Packages: read
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9489852Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9492519Z Secret source: Actions
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9493578Z Cache mode: write
+assemble	UNKNOWN STEP	2026-12-01T12:49:04.9494319Z Prepare workflow directory
+assemble	UNKNOWN STEP	2026-12-01T12:49:05.0074662Z Prepare all required actions
+assemble	UNKNOWN STEP	2026-12-01T12:49:05.0125634Z Getting action download info
+assemble	UNKNOWN STEP	2026-12-01T12:49:05.4857017Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+assemble	UNKNOWN STEP	2026-12-01T12:49:05.5729808Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.0018259Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.1887981Z Complete job name: assemble
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2721190Z ##[group]Run actions/checkout@v4
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2722122Z with:
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2722574Z   repository: StasOi/weather_gc
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2726305Z   token: ***
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2726759Z   ssh-strict: true
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2727216Z   ssh-user: git
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2727678Z   persist-credentials: true
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2728177Z   clean: true
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2728633Z   sparse-checkout-cone-mode: true
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2729163Z   fetch-depth: 1
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2729615Z   fetch-tags: false
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2730214Z   show-progress: true
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2730686Z   lfs: false
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2731119Z   submodules: false
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2731584Z   set-safe-directory: true
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2732109Z   allow-unsafe-pr-checkout: false
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2732875Z env:
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2733495Z   GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2734434Z   ANDROID_HOME: /home/runner/work/weather_gc/weather_gc/android-sdk
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.2735123Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5484164Z Syncing repository: StasOi/weather_gc
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5487889Z ##[group]Getting Git version info
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5489425Z Working directory is '/home/runner/work/weather_gc/weather_gc'
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5491763Z [command]/usr/bin/git version
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5506268Z git version 2.56.1
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5530586Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5548483Z Temporarily overriding HOME='/home/runner/work/_temp/9a31aca1-45ed-4f06-9246-fe76c9f188d7' before making global git config changes
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5551706Z Adding repository directory to the temporary git global config as a safe directory
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5554876Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/weather_gc/weather_gc
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5632855Z Deleting the contents of '/home/runner/work/weather_gc/weather_gc'
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5638152Z ##[group]Initializing the repository
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5644203Z [command]/usr/bin/git init /home/runner/work/weather_gc/weather_gc
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5760458Z hint: Using 'master' as the name for the initial branch. This default branch name
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5763081Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5765496Z hint: to use in all of your new repositories, which will suppress this warning,
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5767587Z hint: call:
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5768585Z hint:
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5769998Z hint: 	git config --global init.defaultBranch <name>
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5771656Z hint:
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5773077Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5775538Z hint: 'development'. The just-created branch can be renamed via this command:
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5777647Z hint:
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5779033Z hint: 	git branch -m <name>
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5780412Z hint:
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5781913Z hint: Disable this message with "git config set advice.defaultBranchName false"
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5784083Z Initialized empty Git repository in /home/runner/work/weather_gc/weather_gc/.git/
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5788193Z [command]/usr/bin/git remote add origin https://github.com/StasOi/weather_gc
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5881475Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5883287Z ##[group]Disabling automatic garbage collection
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5884672Z [command]/usr/bin/git config --local gc.auto 0
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5924521Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5926455Z ##[group]Setting up auth
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5933781Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.5990755Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.6544756Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.6579268Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.6865305Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.6904762Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.7188984Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.7232680Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.7233846Z ##[group]Fetching the repository
+assemble	UNKNOWN STEP	2026-12-01T12:49:06.7242007Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +95526b831094ab1364451aa6162fbb0bc794503b:refs/tags/v1.4.0
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1175643Z From https://github.com/StasOi/weather_gc
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1177466Z  * [new ref]         95526b831094ab1364451aa6162fbb0bc794503b -> v1.4.0
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1183202Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1184741Z ##[group]Determining the checkout info
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1186621Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1193355Z [command]/usr/bin/git sparse-checkout disable
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1252906Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1287742Z ##[group]Checking out the ref
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1292511Z [command]/usr/bin/git checkout --progress --force refs/tags/v1.4.0
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1401619Z Note: switching to 'refs/tags/v1.4.0'.
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1402304Z 
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1402884Z You are in 'detached HEAD' state. You can look around, make experimental
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1404373Z changes and commit them, and you can discard any commits you make in this
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1405888Z state without impacting any branches by switching back to a branch.
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1407301Z 
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1408253Z If you want to create a new branch to retain commits you create, you may
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1410763Z do so (now or later) by using -c with the switch command. Example:
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1412025Z 
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1412476Z   git switch -c <new-branch-name>
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1413487Z 
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1413945Z Or undo this operation with:
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1414760Z 
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1415193Z   git switch -
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1415822Z 
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1416922Z Turn off this advice by setting config variable advice.detachedHead to false
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1418677Z 
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1419713Z HEAD is now at 95526b8 Simplify CI: remove tests, focus on APK assembly
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1423802Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1464931Z [command]/usr/bin/git log -1 --format=%H
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.1491644Z 95526b831094ab1364451aa6162fbb0bc794503b
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2007683Z ##[group]Run actions/setup-java@v4
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2008543Z with:
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2009023Z   java-version: 17
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2009593Z   distribution: temurin
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2010414Z   cache: gradle
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2010959Z   java-package: jdk
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2011539Z   check-latest: false
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2012125Z   server-id: github
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2012715Z   server-username: GITHUB_ACTOR
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2013453Z   server-password: GITHUB_TOKEN
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2014203Z   overwrite-settings: true
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2014860Z   job-status: success
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2023662Z   token: ***
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2024162Z env:
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2024990Z   GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2026465Z   ANDROID_HOME: /home/runner/work/weather_gc/weather_gc/android-sdk
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.2027556Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.3942651Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.3953616Z ##[group]Installed distributions
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.3983150Z Resolved Java 17.0.21+2 from tool-cache
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.3994056Z (node:2400) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.3997254Z (Use `node --trace-deprecation ...` to show where the warning was created)
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.3999031Z Setting Java 17.0.21+2 as the default
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.4000424Z Creating toolchains.xml for JDK version 17 from temurin
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.4074524Z Writing to /home/runner/.m2/toolchains.xml
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.4075708Z 
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.4076159Z Java configuration:
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.4077269Z   Distribution: temurin
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.4078182Z   Version: 17.0.21+2
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.4079430Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.4080983Z 
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.4082269Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.4103979Z Creating settings.xml with server-id: github
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.4123644Z Writing to /home/runner/.m2/settings.xml
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7354612Z gradle cache is not found
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7568805Z ##[group]Run echo 'openweathermap.key=*** ' > app/local.properties
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7571062Z ^[[36;1mecho 'openweathermap.key=*** ' > app/local.properties^[[0m
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7572747Z ^[[36;1mecho 'weatherapi.key=*** ' >> app/local.properties^[[0m
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7574014Z ^[[36;1mecho "sdk.dir=$ANDROID_HOME" >> app/local.properties^[[0m
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7614314Z shell: /usr/bin/bash -e {0}
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7615020Z env:
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7615867Z   GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7617333Z   ANDROID_HOME: /home/runner/work/weather_gc/weather_gc/android-sdk
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7618829Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7620738Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7621974Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7775851Z ##[group]Run chmod +x gradlew
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7776607Z ^[[36;1mchmod +x gradlew^[[0m
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7808990Z shell: /usr/bin/bash -e {0}
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7809661Z env:
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7810711Z   GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7812155Z   ANDROID_HOME: /home/runner/work/weather_gc/weather_gc/android-sdk
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7813628Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7815223Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7816428Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7976005Z ##[group]Run mkdir -p $ANDROID_HOME/cmdline-tools
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7977107Z ^[[36;1mmkdir -p $ANDROID_HOME/cmdline-tools^[[0m
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7980033Z ^[[36;1mcurl -sL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o cmdline-tools.zip^[[0m
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7982476Z ^[[36;1munzip -q cmdline-tools.zip -d $ANDROID_HOME/cmdline-tools^[[0m
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7984124Z ^[[36;1mmv $ANDROID_HOME/cmdline-tools/cmdline-tools $ANDROID_HOME/cmdline-tools/latest^[[0m
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7986049Z ^[[36;1mecho y | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1^[[0m
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.7988369Z ^[[36;1m$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0" > /dev/null 2>&1^[[0m
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.8024156Z shell: /usr/bin/bash -e {0}
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.8024798Z env:
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.8025599Z   GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.8027030Z   ANDROID_HOME: /home/runner/work/weather_gc/weather_gc/android-sdk
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.8028433Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.8029948Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+assemble	UNKNOWN STEP	2026-12-01T12:49:07.8031354Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:15.6286709Z ##[group]Run ./gradlew assembleDebug
+assemble	UNKNOWN STEP	2026-12-01T12:49:15.6287195Z ^[[36;1m./gradlew assembleDebug^[[0m
+assemble	UNKNOWN STEP	2026-12-01T12:49:15.6321813Z shell: /usr/bin/bash -e {0}
+assemble	UNKNOWN STEP	2026-12-01T12:49:15.6322127Z env:
+assemble	UNKNOWN STEP	2026-12-01T12:49:15.6322508Z   GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false
+assemble	UNKNOWN STEP	2026-12-01T12:49:15.6323037Z   ANDROID_HOME: /home/runner/work/weather_gc/weather_gc/android-sdk
+assemble	UNKNOWN STEP	2026-12-01T12:49:15.6323553Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+assemble	UNKNOWN STEP	2026-12-01T12:49:15.6324113Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+assemble	UNKNOWN STEP	2026-12-01T12:49:15.6324555Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-01T12:49:15.7673934Z Downloading https://services.gradle.org/distributions/gradle-8.9-bin.zip
+assemble	UNKNOWN STEP	2026-12-01T12:49:17.0388015Z ............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+assemble	UNKNOWN STEP	2026-12-01T12:49:18.2526794Z 
+assemble	UNKNOWN STEP	2026-12-01T12:49:18.2527819Z Welcome to Gradle 8.9!
+assemble	UNKNOWN STEP	2026-12-01T12:49:18.2528631Z 
+assemble	UNKNOWN STEP	2026-12-01T12:49:18.2529408Z Here are the highlights of this release:
+assemble	UNKNOWN STEP	2026-12-01T12:49:18.2530867Z  - Enhanced Error and Warning Messages
+assemble	UNKNOWN STEP	2026-12-01T12:49:18.2532108Z  - IDE Integration Improvements
+assemble	UNKNOWN STEP	2026-12-01T12:49:18.2533071Z  - Daemon JVM Information
+assemble	UNKNOWN STEP	2026-12-01T12:49:18.2533609Z 
+assemble	UNKNOWN STEP	2026-12-01T12:49:18.2537231Z For more details see https://docs.gradle.org/8.9/release-notes.html
+assemble	UNKNOWN STEP	2026-12-01T12:49:18.2538012Z 
+assemble	UNKNOWN STEP	2026-12-01T12:49:18.4543040Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+assemble	UNKNOWN STEP	2026-12-01T12:49:19.8519500Z Daemon will be stopped at the end of the build 
+assemble	UNKNOWN STEP	2026-12-01T12:49:41.3519424Z Type-safe project accessors is an incubating feature.
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7571035Z 
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7601760Z FAILURE: Build failed with an exception.
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7640809Z 
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7675997Z * What went wrong:
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7701168Z Task 'assembleDebug' not found in root project 'Weather'.
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7751972Z 
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7763903Z * Try:
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7764662Z > Run gradlew tasks to get a list of available tasks.
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7801852Z > For more on name expansion, please refer to https://docs.gradle.org/8.9/userguide/command_line_interface.html#sec:name_abbreviation in the Gradle documentation.
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7811285Z > Run with --stacktrace option to get the stack trace.
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7812301Z > Run with --info or --debug option to get more log output.
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7813278Z > Run with --scan to get full insights.
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7814228Z > Get more help at https://help.gradle.org.
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7814977Z 
+assemble	UNKNOWN STEP	2026-12-01T12:50:01.7815661Z BUILD FAILED in 46s
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.1093481Z ##[error]Process completed with exit code 1.
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.1230600Z Post job cleanup.
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.2638931Z (node:2723) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.2639905Z (Use `node --trace-deprecation ...` to show where the warning was created)
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.2825920Z Post job cleanup.
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.3795783Z [command]/usr/bin/git version
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.3845054Z git version 2.56.1
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.3889210Z Temporarily overriding HOME='/home/runner/work/_temp/528f7c63-865c-4ff0-a1ad-35ed30b5b16e' before making global git config changes
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.3890863Z Adding repository directory to the temporary git global config as a safe directory
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.3895774Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/weather_gc/weather_gc
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.3943895Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.3987881Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.4357588Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.4389126Z http.https://github.com/.extraheader
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.4402643Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.4447420Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.4821455Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.4873007Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.5317006Z Cleaning up orphan processes
+assemble	UNKNOWN STEP	2026-12-01T12:50:02.5770721Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
