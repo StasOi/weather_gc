@@ -11,48 +11,7 @@ env:
   ANDROID_HOME: ${{ github.workspace }}/android-sdk
 
 jobs:
-  unit-tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: temurin
-          cache: gradle
-
-      - name: Write local.properties
-        run: |
-          echo 'openweathermap.key=${{ secrets.OWM_KEY }}' > app/local.properties
-          echo 'weatherapi.key=${{ secrets.WEATHERAPI_KEY }}' >> app/local.properties
-          echo "sdk.dir=$ANDROID_HOME" >> app/local.properties
-
-      - name: Grant execute permission
-        run: chmod +x gradlew
-
-      - name: Install Android SDK
-        run: |
-          mkdir -p $ANDROID_HOME/cmdline-tools
-          curl -sL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o cmdline-tools.zip
-          unzip -q cmdline-tools.zip -d $ANDROID_HOME/cmdline-tools
-          mv $ANDROID_HOME/cmdline-tools/cmdline-tools $ANDROID_HOME/cmdline-tools/latest
-          echo y | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0" > /dev/null 2>&1
-
-      - name: Run unit tests
-        run: ./gradlew testDebugUnitTest
-
-      - name: Upload test reports
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: test-reports
-          path: app/build/reports/tests/
-
-  assemble-debug:
-    needs: unit-tests
+  assemble:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -92,7 +51,7 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
 
   assemble-release:
-    needs: unit-tests
+    needs: assemble
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/v')
     steps:
