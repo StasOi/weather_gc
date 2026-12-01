@@ -24,3 +24,4 @@ Thumbs.db
 # Debug
 *.tmp
 *.log
+weather.keystore  
