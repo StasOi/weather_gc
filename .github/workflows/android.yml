@@ -8,8 +8,7 @@ on:
 
 jobs:
   unit-tests:
-    runs-on: self-hosted
-    if: runner.name == 'macbuild'
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -22,8 +21,8 @@ jobs:
 
       - name: Write local.properties
         run: |
-          echo 'OWM_KEY=${{ secrets.OWM_KEY }}' > app/local.properties
-          echo 'WEATHERAPI_KEY=${{ secrets.WEATHERAPI_KEY }}' >> app/local.properties
+          echo 'openweathermap.key=${{ secrets.OWM_KEY }}' > app/local.properties
+          echo 'weatherapi.key=${{ secrets.WEATHERAPI_KEY }}' >> app/local.properties
 
       - name: Grant execute permission
         run: chmod +x gradlew
@@ -40,8 +39,7 @@ jobs:
 
   assemble-debug:
     needs: unit-tests
-    runs-on: self-hosted
-    if: runner.name == 'macbuild'
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -54,8 +52,8 @@ jobs:
 
       - name: Write local.properties
         run: |
-          echo 'OWM_KEY=${{ secrets.OWM_KEY }}' > app/local.properties
-          echo 'WEATHERAPI_KEY=${{ secrets.WEATHERAPI_KEY }}' >> app/local.properties
+          echo 'openweathermap.key=${{ secrets.OWM_KEY }}' > app/local.properties
+          echo 'weatherapi.key=${{ secrets.WEATHERAPI_KEY }}' >> app/local.properties
 
       - name: Grant execute permission
         run: chmod +x gradlew
@@ -71,8 +69,8 @@ jobs:
 
   assemble-release:
     needs: unit-tests
-    runs-on: self-hosted
-    if: startsWith(github.ref, 'refs/tags/v') && runner.name == 'macbuild'
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
     steps:
       - uses: actions/checkout@v4
 
@@ -85,8 +83,8 @@ jobs:
 
       - name: Write local.properties
         run: |
-          echo 'OWM_KEY=${{ secrets.OWM_KEY }}' > app/local.properties
-          echo 'WEATHERAPI_KEY=${{ secrets.WEATHERAPI_KEY }}' >> app/local.properties
+          echo 'openweathermap.key=${{ secrets.OWM_KEY }}' > app/local.properties
+          echo 'weatherapi.key=${{ secrets.WEATHERAPI_KEY }}' >> app/local.properties
 
       - name: Decode keystore
         run: |
