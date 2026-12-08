@@ -1,12 +1,17 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.dagger.hilt.android")
     id("com.google.devtools.ksp")
 }
 
-val keyStoreFile: File? = providers.gradleProperty("KEYSTORE_FILE").takeIf { it.isNotEmpty() }
-    ?.let { file(it) }
+val keyStoreProp = providers.gradleProperty("KEYSTORE_FILE")
+val keyStoreFile: File? = if (keyStoreProp.isPresent && keyStoreProp.get().isNotEmpty()) {
+    rootProject.file(keyStoreProp.get())
+} else {
+    null
+}
 
 android {
     namespace = "ru.rufp.weather"
@@ -81,10 +86,6 @@ android {
         compose = true
     }
 
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.15"
-    }
-
     packaging {
         resources {
             excludes += listOf("/META-INF/{AL2.0,LGPL2.1}")
@@ -97,7 +98,7 @@ dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2024.12.01")
     implementation(composeBom)
     implementation("androidx.compose.material3:material3")
-    implementation("androidx.compose.material:material-icons-extended-ext")
+    implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-geometry")
     implementation("androidx.compose.ui:ui-graphics")

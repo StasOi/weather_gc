@@ -87,12 +87,12 @@ jobs:
           echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 --decode > release.keystore
 
       - name: Assemble release
-        env:
-          KEYSTORE_FILE: ${{ github.workspace }}/release.keystore
-          KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
-        run: ./gradlew :app:assembleRelease
+        run: >
+          ./gradlew :app:assembleRelease
+          -PKEYSTORE_FILE=${{ github.workspace }}/release.keystore
+          -PKEYSTORE_PASSWORD='${{ secrets.RELEASE_KEYSTORE_PASSWORD }}'
+          -PKEY_ALIAS='${{ secrets.RELEASE_KEY_ALIAS }}'
+          -PKEY_PASSWORD='${{ secrets.RELEASE_KEY_PASSWORD }}'
 
       - name: Generate SHA-256
         run: |
