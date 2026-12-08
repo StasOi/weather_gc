@@ -8,7 +8,6 @@ import androidx.room.Room
 import com.google.gson.Gson
 import dagger.Module
 import dagger.Provides
-import dagger.Qualifier
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
@@ -22,6 +21,7 @@ import ru.rufp.weather.data.network.provider.*
 import ru.rufp.weather.data.repository.ForecastRepository
 import ru.rufp.weather.data.update.UpdateChecker
 import ru.rufp.weather.data.update.UpdateStorage
+import javax.inject.Qualifier
 import javax.inject.Singleton
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore("app_prefs")
