@@ -1,9 +1,9 @@
 package ru.rufp.weather.data.network.provider
 
 import ru.rufp.weather.data.network.WeatherProvider
-import ru.rufp.weather.data.network.api.OpenMeteoApi
 import ru.rufp.weather.data.network.api.OpenMeteoForecastResponse
 import ru.rufp.weather.data.network.api.OpenMeteoGeocodingResponse
+import ru.rufp.weather.data.network.api.OpenMeteoGeoResult
 import ru.rufp.weather.domain.model.*
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken

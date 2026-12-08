@@ -137,7 +137,7 @@ object WeightCalculator {
      * @return Pair<weights, isWarmUp>
      */
     fun computeWeights(metricsList: List<SourceMetrics>): Pair<Map<String, Double>, Boolean> {
-        if (metricsList.isEmpty()) return emptyMap() to true
+        if (metricsList.isEmpty()) return emptyMap<String, Double>() to true
 
         // Проверяем, есть ли у всех NaN brier или мало наблюдений
         val allWarmUp = metricsList.all { it.sampleCount < MIN_OBSERVATIONS || it.brier == null }

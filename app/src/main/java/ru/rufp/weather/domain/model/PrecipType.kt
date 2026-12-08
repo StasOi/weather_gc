@@ -14,11 +14,14 @@ enum class PrecipType {
     HAIL,
     THUNDERSTORM;
 
-    val isPrecipitation: Boolean = this != NONE
+    val isPrecipitation: Boolean
+        get() = this != NONE
 
-    val isSnow: Boolean = this in listOf(SNOW, WET_SNOW)
+    val isSnow: Boolean
+        get() = this == SNOW || this == WET_SNOW
 
-    val isRain: Boolean = this in listOf(DRIZZLE, RAIN, HEAVY_RAIN)
+    val isRain: Boolean
+        get() = this == DRIZZLE || this == RAIN || this == HEAVY_RAIN
 
     /**
      * Глиф-символ для отображения типа осадков.

@@ -1,7 +1,5 @@
 package ru.rufp.weather.domain.model
 
-import java.util.Double.NaN
-
 /**
  * Метрики точности одного источника для локации.
  */

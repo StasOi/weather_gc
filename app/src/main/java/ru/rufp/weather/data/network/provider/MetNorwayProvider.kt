@@ -42,25 +42,25 @@ class MetNorwayProvider(
             val points = mutableListOf<HourPoint>()
 
             timeseries.forEach { ts ->
-                val time = parseIsoTime(ts.time)
+                val time = parseIsoTime(ts.time ?: return@forEach)
                 val data = ts.data
 
                 val instant = data?.instant
                 val temp = instant?.temperature
                 val wind = instant?.windSpeed
-                val humidity = instant?.relativeHumidity
-                val pressure = instant?.airPressureAtSeaLevel
+                val humidity = instant?.humidity
+                val pressure = instant?.pressure
 
                 // Ищем probability из next_1_hours или next_6_hours
-                val prob = data.next1Hours?.fastestAlternative?.variables
+                val prob = data?.next1Hours?.fastestAlternative?.variables
                     ?.firstOrNull { it.name == "probability_of_precipitation" }
                     ?.values?.probabilityOfPrecipitation
-                    ?: data.next6Hours?.fastestAlternative?.variables
+                    ?: data?.next6Hours?.fastestAlternative?.variables
                         ?.firstOrNull { it.name == "probability_of_precipitation" }
                         ?.values?.probabilityOfPrecipitation
 
                 // Intensity из precipitation_amount
-                val intensity = data.next1Hours?.fastestAlternative?.variables
+                val intensity = data?.next1Hours?.fastestAlternative?.variables
                     ?.firstOrNull { it.name == "precipitation_amount" }
                     ?.values?.precipitationAmount
 

@@ -3,14 +3,20 @@ package ru.rufp.weather.ui
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -20,25 +26,19 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val viewModel: MainViewModel = viewModel()
-            val locations by viewModel.locations.collectAsState()
-            val currentLocation by viewModel.currentLocation.collectAsState()
             val showLocationDialog by viewModel.showLocationDialog.collectAsState()
-
-            // Set current location if none exists
-            LaunchedEffect(Unit) {
-                if (currentLocation == null && locations.isEmpty()) {
-                    // Default location will be created on first sync
-                }
-            }
 
             MaterialTheme {
                 val navController = rememberNavController()
                 val navItems = Screen.entries
+                val backStackEntry by navController.currentBackStackEntryAsState()
+                val currentRoute = backStackEntry?.destination?.route
 
                 Scaffold(
                     bottomBar = {
                         NavigationBar {
                             navItems.forEach { screen ->
+                                val route = screen::class.java.name
                                 NavigationBarItem(
                                     icon = {
                                         Icon(
@@ -51,10 +51,9 @@ class MainActivity : ComponentActivity() {
                                         )
                                     },
                                     label = { Text(getString(screen.labelRes)) },
-                                    selected = navController.currentBackStackEntryFlow.value
-                                        .any { it.destination.route == screen::class.java.name },
+                                    selected = currentRoute == route,
                                     onClick = {
-                                        navController.navigate(screen::class.java.name) {
+                                        navController.navigate(route) {
                                             popUpTo(navController.graph.startDestinationId) {
                                                 saveState = true
                                             }

@@ -11,18 +11,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModelScope
+import ru.rufp.weather.data.local.entity.SourceStateEntity
 import ru.rufp.weather.domain.model.SourceMetrics
-import ru.rufp.weather.domain.model.SourceStateEntity
 import ru.rufp.weather.domain.util.WeightCalculator
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SourcesScreen(viewModel: MainViewModel) {
     val states by viewModel.sourceStates.collectAsState()
-    val metrics by viewModel.sourceMetrics?.let { flow ->
-        flow.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
-    } ?: remember { mutableStateOf(emptyList<SourceMetrics>()) }
+    val metrics by viewModel.sourceMetrics.collectAsState()
 
     val (weights, isWarmUp) = remember(metrics) {
         WeightCalculator.computeWeights(metrics)
@@ -62,7 +59,9 @@ fun SourcesScreen(viewModel: MainViewModel) {
 
             // Source cards
             items(states) { state ->
-                SourceCard(state, metrics, weights)
+                SourceCard(state, metrics, weights) { id, enabled ->
+                    viewModel.toggleSource(id, enabled)
+                }
             }
         }
     }
@@ -72,7 +71,8 @@ fun SourcesScreen(viewModel: MainViewModel) {
 fun SourceCard(
     state: SourceStateEntity,
     metrics: List<SourceMetrics>,
-    weights: Map<String, Double>
+    weights: Map<String, Double>,
+    onToggle: (String, Boolean) -> Unit
 ) {
     val metric = metrics.find { it.sourceId == state.sourceId }
     val weight = weights[state.sourceId] ?: 0.0
@@ -107,10 +107,9 @@ fun SourceCard(
                 Switch(
                     checked = state.enabled,
                     onCheckedChange = { enabled ->
-                        viewModel.toggleSource(state.sourceId, enabled)
+                        onToggle(state.sourceId, enabled)
                     }
-                )
-            }
+                )            }
 
             // Status
             Text(

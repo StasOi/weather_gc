@@ -1,6 +1,5 @@
 package ru.rufp.weather.data.worker
 
-import android.app.PendingIntent
 import android.content.Context
 import android.util.Log
 import androidx.work.*
@@ -9,20 +8,15 @@ import ru.rufp.weather.data.local.PreferencesKeys
 import ru.rufp.weather.data.local.WeatherDatabase
 import ru.rufp.weather.data.network.ProviderRegistry
 import ru.rufp.weather.data.repository.ForecastRepository
-import ru.rufp.weather.ui.MainActivity
+import ru.rufp.weather.data.update.UpdateChecker
 import java.util.concurrent.TimeUnit
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.first
 
 /**
  * Worker для фоновой синхронизации прогноза.
  * Периодический: каждые 30 минут.
  */
-@Singleton
 class ForecastSyncWorker(
-    @ApplicationContext context: Context,
+    context: Context,
     params: WorkerParameters,
     private val database: WeatherDatabase,
     private val cacheStore: PreferencesKeys.CacheStore,
@@ -39,10 +33,9 @@ class ForecastSyncWorker(
         const val TAG = "ForecastSyncWorker"
         const val WORK_NAME = "weather_forecast_sync"
 
-        fun periodicRequest(): PeriodicWorkRequest<ForecastSyncWorker> {
+        fun periodicRequest(): PeriodicWorkRequest {
             return PeriodicWorkRequestBuilder<ForecastSyncWorker>(30, TimeUnit.MINUTES)
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
-                .setKeepAlive(true)
                 .build()
         }
     }

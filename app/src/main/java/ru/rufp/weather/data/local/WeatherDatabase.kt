@@ -27,18 +27,19 @@ abstract class WeatherDatabase : RoomDatabase() {
         const val DATABASE_NAME = "weather_db"
 
         // Миграция 1→2: чистим строки удалённых источников (Яндекс, Гисметео, Radar)
-        val MIGRATION_1_2 = object : Migration(1, 2) {
-            override fun migrate(database: androidx.room.RoomDatabase) {
-                val db = database as WeatherDatabase
+        val MIGRATION_1_2 = object : androidx.room.migration.Migration(1, 2) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                 // Удаляем source_state для удалённых источников
                 listOf("yandex", "gismeteo", "radar").forEach { sourceId ->
                     try {
-                        database.execSQL("DELETE FROM source_state WHERE sourceId = '$sourceId'")
+                        db.execSQL("DELETE FROM source_state WHERE sourceId = '$sourceId'")
                     } catch (e: Exception) {
                         // Таблица может не существовать в старых версиях
                     }
                 }
             }
         }
+
+        val ALL_MIGRATIONS: Array<androidx.room.migration.Migration> = arrayOf(MIGRATION_1_2)
     }
 }

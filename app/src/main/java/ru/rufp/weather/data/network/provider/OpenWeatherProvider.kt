@@ -45,7 +45,7 @@ class OpenWeatherProvider(
 
             // Сначала интерполируем на целые часы
             val interpolator = HourlyInterpolator()
-            val startHour = items.firstOrNull()?.time?.times(1000)?.div(3600_000)?.times(3600) ?: 0L
+            val startHour = (items.firstOrNull()?.time?.toLong() ?: 0L) / 3600 * 3600
             val endHour = startHour + 24 * 3600
 
             val interpolated = interpolator.interpolate(
@@ -77,12 +77,12 @@ class OpenWeatherProvider(
 
     private fun owmCodeToPrecipType(code: Int?): PrecipType? {
         if (code == null) return null
-        return when {
-            code in 200..232 -> PrecipType.THUNDERSTORM
-            code in 300..322 -> PrecipType.DRIZZLE
-            code in 500..531 -> PrecipType.RAIN
-            code in 600..622 -> PrecipType.SNOW
-            code in 700..782 -> PrecipType.FREEZING_RAIN
+        return when (code) {
+            in 200..232 -> PrecipType.THUNDERSTORM
+            in 300..322 -> PrecipType.DRIZZLE
+            in 500..531 -> PrecipType.RAIN
+            in 600..622 -> PrecipType.SNOW
+            in 700..782 -> PrecipType.FREEZING_RAIN
             else -> PrecipType.NONE
         }
     }

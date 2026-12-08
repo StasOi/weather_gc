@@ -4,21 +4,16 @@ import android.content.Context
 import androidx.glance.GlanceId
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.provideContent
-import androidx.glance.state.GlanceStateDefinition
-import dagger.hilt.EntryPoint
-import dagger.hilt.InstallIn
-import dagger.hilt.android.EntryPointAccessors
-import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.flow.firstOrNull
 import ru.rufp.weather.R
+import ru.rufp.weather.data.repository.CachedForecast
 import ru.rufp.weather.data.repository.ForecastRepository
-import ru.rufp.weather.domain.model.CachedForecast
 
 class WeatherWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(
         context: Context,
-        id: GlanceId,
-        stateDefinition: GlanceStateDefinition<*>
+        id: GlanceId
     ) {
         provideContent {
             val repository = getRepository(context)
@@ -45,7 +40,7 @@ class WeatherWidget : GlanceAppWidget() {
 
                 val temp = currentHour?.let {
                     val t = it.temperature?.toInt()
-                    val sign = if (t!! >= 0) "+" else ""
+                    val sign = if ((t ?: 0) >= 0) "+" else ""
                     "$sign${t}° ${it.type.glyph}"
                 } ?: "—°"
 
@@ -68,9 +63,9 @@ class WeatherWidget : GlanceAppWidget() {
     }
 
     private fun getRepository(context: Context): ForecastRepository {
-        val entryPoint = EntryPointAccessors.fromApplication(
+        val entryPoint = dagger.hilt.android.EntryPointAccessors.fromApplication(
             context.applicationContext,
-            WidgetRepositoryEntryPoint::class.java
+            WeatherWidgetReceiver.WidgetRepositoryEntryPoint::class.java
         )
         return entryPoint.forecastRepository()
     }

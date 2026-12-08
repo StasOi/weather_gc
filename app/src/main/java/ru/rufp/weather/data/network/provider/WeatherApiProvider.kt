@@ -76,7 +76,7 @@ class WeatherApiProvider(
             code in 1006..1009 -> PrecipType.DRIZZLE
             code in 1063..1066 -> PrecipType.RAIN
             code in 1069..1072 -> PrecipType.HEAVY_RAIN
-            code in 1087 -> PrecipType.THUNDERSTORM
+            code == 1087 -> PrecipType.THUNDERSTORM
             code in 1114..1117 -> PrecipType.SNOW
             code in 1135..1147 -> PrecipType.FREEZING_RAIN
             code in 1150..1153 -> PrecipType.WET_SNOW

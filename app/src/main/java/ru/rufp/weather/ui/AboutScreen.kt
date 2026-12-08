@@ -1,5 +1,6 @@
 package ru.rufp.weather.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -16,16 +17,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModelScope
 import ru.rufp.weather.domain.model.SourceMetrics
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutScreen(viewModel: MainViewModel) {
     val updateInfo by viewModel.updateInfo.collectAsState()
-    val metrics by viewModel.sourceMetrics?.let { flow ->
-        flow.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
-    } ?: remember { mutableStateOf(emptyList<SourceMetrics>()) }
+    val metrics by viewModel.sourceMetrics.collectAsState()
 
     val context = LocalContext.current
 

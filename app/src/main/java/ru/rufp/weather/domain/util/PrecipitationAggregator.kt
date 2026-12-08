@@ -78,11 +78,10 @@ object PrecipitationAggregator {
             // Интенсивность — взвешенное среднее
             var weightedIntensitySum = 0.0
             var intensityWeightSum = 0.0
-            for ((_, point) in validPoints) {
+            for ((sourceId, point) in validPoints) {
                 val intensity = point.precipIntensity
                 if (intensity != null) {
-                    val weight = sourceWeights[validPoints.keys.firstOrNull { it == point }]
-                        ?: sourceWeights.values.firstOrNull() ?: 1.0
+                    val weight = sourceWeights[sourceId] ?: 1.0
                     weightedIntensitySum += intensity * weight
                     intensityWeightSum += weight
                 }
@@ -108,8 +107,7 @@ object PrecipitationAggregator {
             }
 
             val avgTemp = weightedAvg({ it.temperature }, 0.0)
-            val avgApparent = weightedAvg({ it.apparentTemperature })
-                ?: avgTemp ?: 0.0
+            val avgApparent = weightedAvg({ it.apparentTemperature }, avgTemp ?: 0.0)
             val avgWind = weightedAvg({ it.windSpeed }, 0.0)
             val avgHumidity = weightedAvg({ it.humidity }, 0.0)
             val avgPressure = weightedAvg({ it.pressure }, 0.0)

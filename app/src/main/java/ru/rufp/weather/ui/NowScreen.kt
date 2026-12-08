@@ -29,8 +29,6 @@ fun NowScreen(viewModel: MainViewModel) {
     val updateInfo by viewModel.updateInfo.collectAsState()
     val currentLocation by viewModel.currentLocation.collectAsState()
 
-    var refreshing by remember { mutableStateOf(false) }
-
     Scaffold(
         topBar = {
             TopAppBar(
@@ -71,17 +69,9 @@ fun NowScreen(viewModel: MainViewModel) {
             when {
                 cachedForecast != null -> {
                     val forecast = cachedForecast!!
-                    PullToRefreshBox(
-                        isRefreshing = refreshing,
-                        onRefresh = {
-                            refreshing = true
-                            viewModel.refresh()
-                            refreshing = false
-                        }
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize()
                     ) {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize()
-                        ) {
                             // Hero block
                             item {
                                 HeroBlock(forecast, viewModel)
@@ -133,7 +123,6 @@ fun NowScreen(viewModel: MainViewModel) {
                                     }
                                 }
                             }
-                        }
                     }
                 }
 

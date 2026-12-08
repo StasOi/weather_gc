@@ -4,26 +4,32 @@ import android.app.Application
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
-import androidx.lifecycle.*
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import ru.rufp.weather.BuildConfig
-import ru.rufp.weather.R
-import ru.rufp.weather.data.local.entity.LocationEntity
-import ru.rufp.weather.data.local.entity.SourceMetricsEntity
-import ru.rufp.weather.data.local.entity.SourceStateEntity
-import ru.rufp.weather.data.network.provider.OpenMeteoProvider
-import ru.rufp.weather.data.network.provider.OpenMeteoGeoResult
+import ru.rufp.weather.data.network.api.OpenMeteoGeoResult
 import ru.rufp.weather.data.repository.ForecastRepository
 import ru.rufp.weather.data.update.UpdateChecker
 import ru.rufp.weather.data.update.UpdateInfo
-import ru.rufp.weather.domain.model.*
-import ru.rufp.weather.domain.util.*
-import kotlinx.coroutines.flow.*
+import ru.rufp.weather.domain.model.PrecipType
+import ru.rufp.weather.domain.model.SourceMetrics
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 import javax.inject.Inject
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class MainViewModel @Inject constructor(
     private val application: Application,
@@ -40,12 +46,34 @@ class MainViewModel @Inject constructor(
 
     // Source states & metrics
     val sourceStates = repository.getSourceStates().stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
-    val sourceMetrics = currentLocation?.let { loc ->
-        repository.getSourceMetrics(loc.id).stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
-    }
+
+    val sourceMetrics: StateFlow<List<SourceMetrics>> = currentLocation
+        .flatMapLatest { loc ->
+            if (loc == null) {
+                flowOf(emptyList())
+            } else {
+                repository.getSourceMetrics(loc.id).map { list ->
+                    list.map { e ->
+                        SourceMetrics(
+                            sourceId = e.sourceId,
+                            locationId = e.locationId,
+                            leadBucket = e.leadBucket,
+                            brier = e.brier,
+                            maeTemperature = e.maeTemperature,
+                            hitRate = e.hitRate,
+                            falseAlarmRate = e.falseAlarmRate,
+                            csi = e.csi,
+                            sampleCount = e.sampleCount,
+                            updatedAt = e.updatedAt
+                        )
+                    }
+                }
+            }
+        }
+        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
     // UI state
-    private val _syncState = MutableStateFlow(SyncState.Idle)
+    private val _syncState = MutableStateFlow<SyncState>(SyncState.Idle)
     val syncState: StateFlow<SyncState> = _syncState
 
     private val _updateInfo = MutableStateFlow<UpdateInfo?>(null)
@@ -114,11 +142,11 @@ class MainViewModel @Inject constructor(
         searchJob?.cancel()
         if (query.length >= 2) {
             searchJob = viewModelScope.launch {
-                val omProvider = repository::class.java.declaredMethods.find { it.name == "sync" }
-                // Search via OpenMeteo geocoding — we need to expose it
-                // For now, use a simple approach
-                _searchResults.value = emptyList()
+                val result = repository.geocode(query)
+                _searchResults.value = result.getOrDefault(emptyList())
             }
+        } else {
+            _searchResults.value = emptyList()
         }
     }
 

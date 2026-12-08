@@ -64,10 +64,10 @@ object PrecipIntervalDetector {
         val end = hours[longestRun.last()].time + 3600 // +1 час
 
         // Тип — самый частый в интервале
-        val typeCounts = longestRun.map { hours[it].type }
+        val dominantType = longestRun.map { hours[it].type }
             .groupingBy { it }
-            .count()
-        val dominantType = typeCounts.maxByOrNull { it.value }?.key ?: PrecipType.NONE
+            .eachCount()
+            .maxByOrNull { it.value }?.key ?: PrecipType.NONE
 
         return PrecipInterval(
             start = start,

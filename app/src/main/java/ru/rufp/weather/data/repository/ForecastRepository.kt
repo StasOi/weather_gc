@@ -1,20 +1,24 @@
 package ru.rufp.weather.data.repository
 
-import ru.rufp.weather.data.local.WeatherDatabase
+import com.google.gson.Gson
 import ru.rufp.weather.data.local.PreferencesKeys
-import ru.rufp.weather.data.local.dao.*
-import ru.rufp.weather.data.local.entity.*
+import ru.rufp.weather.data.local.WeatherDatabase
+import ru.rufp.weather.data.local.entity.ForecastSnapshotEntity
+import ru.rufp.weather.data.local.entity.LocationEntity
+import ru.rufp.weather.data.local.entity.ObservationEntity
+import ru.rufp.weather.data.local.entity.SourceMetricsEntity
+import ru.rufp.weather.data.local.entity.SourceStateEntity
 import ru.rufp.weather.data.network.ProviderRegistry
-import ru.rufp.weather.data.network.WeatherProvider
-import ru.rufp.weather.data.network.provider.FactData
+import ru.rufp.weather.data.network.api.OpenMeteoGeoResult
 import ru.rufp.weather.data.network.provider.OpenMeteoProvider
 import ru.rufp.weather.domain.model.*
 import ru.rufp.weather.domain.util.*
-import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.*
-import kotlinx.serialization.json.*
-import java.text.SimpleDateFormat
-import java.util.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 
 /**
  * Repository для прогнозa: синхронизация с источниками, агрегация, кэширование.
@@ -31,6 +35,8 @@ class ForecastRepository(
     private val observationDao = database.observationDao()
     private val sourceStateDao = database.sourceStateDao()
     private val sourceMetricsDao = database.sourceMetricsDao()
+
+    private val gson = Gson()
 
     /**
      * Получить все локации.
@@ -65,6 +71,15 @@ class ForecastRepository(
      */
     suspend fun deleteLocation(id: String) {
         locationDao.deleteById(id)
+    }
+
+    /**
+     * Геокодинг города через Open-Meteo.
+     */
+    suspend fun geocode(city: String): Result<List<OpenMeteoGeoResult>> {
+        val omProvider = providerRegistry.getById("open_meteo") as? OpenMeteoProvider
+            ?: return Result.failure(IllegalStateException("Open-Meteo provider unavailable"))
+        return omProvider.geocode(city)
     }
 
     /**
@@ -140,9 +155,7 @@ class ForecastRepository(
             sourcesDisagree = aggregation.forecast.sourcesDisagree,
             hours = aggregation.forecast.hours
         )
-        val json = Json { encodeDefaults = false }.encodeToString(
-            CachedForecast.serializer(), cachedForecast
-        )
+        val json = gson.toJson(cachedForecast)
         cacheStore.setLastForecast(json)
 
         return true
@@ -211,11 +224,11 @@ class ForecastRepository(
                 val observations = mutableListOf<ObservationEntity>()
                 for (snapshot in snapshots) {
                     val factResult = omProvider.fetchFact(
-                        location.latitude, location.longitude, null
+                        location.latitude, location.longitude, snapshot.targetHour
                     )
                     if (factResult.isSuccess) {
                         val fact = factResult.getOrNull()
-                        if (fact?.hadPrecipitation != null) {
+                        if (fact != null) {
                             observations.add(
                                 ObservationEntity(
                                     locationId = locationId,
@@ -225,7 +238,8 @@ class ForecastRepository(
                                     predictedType = snapshot.type,
                                     actualPrecipitation = fact.actualTemperature ?: 0.0,
                                     hadPrecipitation = fact.hadPrecipitation,
-                                    actualType = fact.actualType?.name
+                                    actualType = fact.actualType?.name,
+                                    actualTemperature = fact.actualTemperature
                                 )
                             )
                         }
@@ -254,8 +268,6 @@ class ForecastRepository(
         // Brier score
         var brierSum = 0.0
         var brierCount = 0
-        var maeSum = 0.0
-        var maeCount = 0
         var hits = 0
         var misses = 0
         var falseAlarms = 0
@@ -267,9 +279,9 @@ class ForecastRepository(
             brierSum += (f - predictedProb) * (f - predictedProb)
             brierCount++
 
-            if (obs.predictedProbability != null && obs.predictedProbability >= 0.5 && obs.hadPrecipitation) {
+            if (predictedProb >= 0.5 && obs.hadPrecipitation) {
                 hits++
-            } else if (obs.predictedProbability != null && obs.predictedProbability >= 0.5 && !obs.hadPrecipitation) {
+            } else if (predictedProb >= 0.5 && !obs.hadPrecipitation) {
                 falseAlarms++
             } else if (!obs.hadPrecipitation) {
                 misses++
@@ -305,15 +317,15 @@ class ForecastRepository(
     /**
      * Агрегирует данные из снапшотов.
      */
-    private fun reaggregate(location: LocationEntity): AggregationResult {
+    private suspend fun reaggregate(location: LocationEntity): AggregationResult {
         val sourceHours = mutableMapOf<String, List<HourPoint>>()
 
         // Берём последние выпуски по каждому источнику (за 12 часов)
         val twelveHoursAgo = System.currentTimeMillis() / 1000 - 12 * 3600
         val allStates = sourceStateDao.getAll().first()
+        val snapshots = snapshotDao.getLatestForLocation(location.id, 200)
 
         for (state in allStates) {
-            val snapshots = snapshotDao.getLatestForLocation(location.id, 200)
             if (snapshots.any { it.createdAt / 1000 > twelveHoursAgo }) {
                 val points = snapshots.filter { it.sourceId == state.sourceId }
                     .sortedBy { it.targetHour }
@@ -384,9 +396,7 @@ class ForecastRepository(
             .map { json ->
                 if (json.isNullOrEmpty()) return@map null
                 try {
-                    Json { ignoreUnknownKeys = true }.decodeFromString(
-                        CachedForecast.serializer(), json
-                    )
+                    gson.fromJson(json, CachedForecast::class.java)
                 } catch (e: Exception) {
                     null
                 }
@@ -396,7 +406,7 @@ class ForecastRepository(
     /**
      * Очистка старых снапшотов (старше 35 дней).
      */
-    fun cleanupOldSnapshots() {
+    suspend fun cleanupOldSnapshots() {
         val cutoff = System.currentTimeMillis() - 35 * 24 * 3600_000L
         snapshotDao.deleteOlderThan(cutoff)
     }
@@ -442,14 +452,11 @@ class ForecastRepository(
 /**
  * Кэш агрегированного прогноза для DataStore.
  */
-object CachedForecast {
-    @kotlinx.serialization.Serializable
-    data class Serializer(
-        val locationId: String,
-        val locationName: String,
-        val issuedAt: Long,
-        val precipInterval: PrecipInterval? = null,
-        val sourcesDisagree: Boolean = false,
-        val hours: List<AggregatedHour> = emptyList()
-    )
-}
+data class CachedForecast(
+    val locationId: String = "",
+    val locationName: String = "",
+    val issuedAt: Long = 0,
+    val precipInterval: PrecipInterval? = null,
+    val sourcesDisagree: Boolean = false,
+    val hours: List<AggregatedHour> = emptyList()
+)

@@ -37,7 +37,7 @@ object DatabaseModule {
             WeatherDatabase::class.java,
             WeatherDatabase.DATABASE_NAME
         )
-            .addMigrations(WeatherDatabase.MIGRATION_1_2)
+            .addMigrations(*WeatherDatabase.ALL_MIGRATIONS)
             .fallbackToDestructiveMigration()
             .build()
     }

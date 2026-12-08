@@ -1,7 +1,9 @@
 package ru.rufp.weather.data.local
 
 import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.*
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -10,14 +12,14 @@ import kotlinx.coroutines.flow.map
  */
 object PreferencesKeys {
 
-    val LAST_FORECAST_KEY = preferencesKey<String>("last_forecast")
-    val CURRENT_LOCATION_ID_KEY = preferencesKey<String>("current_location_id")
-    val UPDATE_INFO_KEY = preferencesKey<String>("update_info")
+    val LAST_FORECAST_KEY = stringPreferencesKey("last_forecast")
+    val CURRENT_LOCATION_ID_KEY = stringPreferencesKey("current_location_id")
+    val UPDATE_INFO_KEY = stringPreferencesKey("update_info")
 
     /**
-     * Сохранённый JSON агрегированного прогноза.
+     * Хранилище кэша в DataStore Preferences.
      */
-    data class CacheStore(private val dataStore: DataStore<androidx.datastore.preferences.core.Preferences>) {
+    data class CacheStore(private val dataStore: DataStore<Preferences>) {
 
         val lastForecast: Flow<String?> = dataStore.data.map { prefs ->
             prefs[LAST_FORECAST_KEY]

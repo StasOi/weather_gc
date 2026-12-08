@@ -39,7 +39,7 @@ fun HourlyChartCanvas(hours: List<AggregatedHour>) {
 
         for (i in 0 until pointCount) {
             val x = padding + (i.toFloat() / (pointCount - 1)) * chartWidth
-            val y = padding + chartHeight - (hours[i].probability / scaledMax) * chartHeight
+            val y = padding + chartHeight - (hours[i].probability.toFloat() / scaledMax.toFloat()) * chartHeight
 
             if (i == 0) {
                 fillPath.moveTo(x, padding + chartHeight)
@@ -69,20 +69,12 @@ fun HourlyChartCanvas(hours: List<AggregatedHour>) {
         // Draw points
         for (i in 0 until pointCount) {
             val x = padding + (i.toFloat() / (pointCount - 1)) * chartWidth
-            val y = padding + chartHeight - (hours[i].probability / scaledMax) * chartHeight
+            val y = padding + chartHeight - (hours[i].probability.toFloat() / scaledMax.toFloat()) * chartHeight
             drawCircle(
                 color = Color(0xFF1976D2),
                 radius = 3f,
                 center = Offset(x, y)
             )
-        }
-
-        // Y-axis labels
-        drawContext.canvas?.let {
-            // 0%
-            drawContext.canvas?.let { canvas ->
-                // Simple labels at bottom
-            }
         }
     }
 }

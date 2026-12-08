@@ -4,8 +4,8 @@ import android.content.Context
 import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -15,21 +15,18 @@ import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okio.BufferedSource
 import okio.buffer
 import okio.sink
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
+import com.google.gson.Gson
 
 /**
  * Проверка обновлений через GitHub Releases.
- * Источник: releases/latest, сравнение по versionCode.
- * Имя ассета: Weather-(vX.Y.Z)-(versionCode)-release.apk
- * Рядом: .sha256
  */
 class UpdateChecker(
-    @ApplicationContext private val context: Context,
+    private val context: Context,
     private val storage: UpdateStorage
 ) {
     companion object {
@@ -55,7 +52,7 @@ class UpdateChecker(
             }
 
             val body = response.body?.string() ?: return@withContext null
-            val json = com.google.gson.Gson().fromJson(body, GitHubRelease::class.java)
+            val json = Gson().fromJson(body, GitHubRelease::class.java)
 
             val remoteVersionCode = json.tag_name?.substringAfter("v")?.toIntOrNull()
                 ?: return@withContext null
@@ -189,7 +186,7 @@ class UpdateStorage(context: Context) {
     private val dataStore: DataStore<Preferences> = context.preferencesDataStore("update_prefs")
     private val UPDATE_INFO_KEY = stringPreferencesKey("update_info")
 
-    private val gson = com.google.gson.Gson()
+    private val gson = Gson()
 
     val info: Flow<UpdateInfo?> = dataStore.data.map { prefs ->
         val json = prefs[UPDATE_INFO_KEY]
@@ -217,6 +214,11 @@ class UpdateStorage(context: Context) {
             clear()
         }
     }
+}
+
+private fun Context.preferencesDataStore(name: String): DataStore<Preferences> {
+    val delegate = androidx.datastore.preferences.preferencesDataStore(name)
+    return delegate.getValue(this, ::preferencesDataStore)
 }
 
 data class UpdateInfo(
