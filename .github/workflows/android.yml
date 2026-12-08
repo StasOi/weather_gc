@@ -8,7 +8,6 @@ on:
 
 env:
   GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false
-  ANDROID_HOME: ${{ github.workspace }}/android-sdk
 
 jobs:
   assemble:
@@ -27,19 +26,10 @@ jobs:
         run: |
           echo 'openweathermap.key=${{ secrets.OWM_KEY }}' > app/local.properties
           echo 'weatherapi.key=${{ secrets.WEATHERAPI_KEY }}' >> app/local.properties
-          echo "sdk.dir=$ANDROID_HOME" >> app/local.properties
+          echo "sdk.dir=$ANDROID_SDK_ROOT" >> app/local.properties
 
       - name: Grant execute permission
         run: chmod +x gradlew
-
-      - name: Install Android SDK
-        run: |
-          mkdir -p $ANDROID_HOME/cmdline-tools
-          curl -sL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o cmdline-tools.zip
-          unzip -q cmdline-tools.zip -d $ANDROID_HOME/cmdline-tools
-          mv $ANDROID_HOME/cmdline-tools/cmdline-tools $ANDROID_HOME/cmdline-tools/latest
-          echo y | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0" > /dev/null 2>&1
 
       - name: Assemble debug
         run: ./gradlew :app:assembleDebug
@@ -68,19 +58,10 @@ jobs:
         run: |
           echo 'openweathermap.key=${{ secrets.OWM_KEY }}' > app/local.properties
           echo 'weatherapi.key=${{ secrets.WEATHERAPI_KEY }}' >> app/local.properties
-          echo "sdk.dir=$ANDROID_HOME" >> app/local.properties
+          echo "sdk.dir=$ANDROID_SDK_ROOT" >> app/local.properties
 
       - name: Grant execute permission
         run: chmod +x gradlew
-
-      - name: Install Android SDK
-        run: |
-          mkdir -p $ANDROID_HOME/cmdline-tools
-          curl -sL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o cmdline-tools.zip
-          unzip -q cmdline-tools.zip -d $ANDROID_HOME/cmdline-tools
-          mv $ANDROID_HOME/cmdline-tools/cmdline-tools $ANDROID_HOME/cmdline-tools/latest
-          echo y | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0" > /dev/null 2>&1
 
       - name: Decode keystore
         run: |
