@@ -8,6 +8,7 @@ import androidx.room.Room
 import com.google.gson.Gson
 import dagger.Module
 import dagger.Provides
+import dagger.Qualifier
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
@@ -71,6 +72,7 @@ object NetworkModule {
     @Singleton
     fun provideGson(): Gson = Gson()
 
+    @OpenMeteoRetrofit
     @Provides
     @Singleton
     fun provideOpenMeteoRetrofit(gson: Gson): Retrofit {
@@ -80,6 +82,7 @@ object NetworkModule {
             .build()
     }
 
+    @MetNorwayRetrofit
     @Provides
     @Singleton
     fun provideMetNorwayRetrofit(gson: Gson): Retrofit {
@@ -89,6 +92,7 @@ object NetworkModule {
             .build()
     }
 
+    @OpenWeatherRetrofit
     @Provides
     @Singleton
     fun provideOpenWeatherRetrofit(gson: Gson): Retrofit {
@@ -98,6 +102,7 @@ object NetworkModule {
             .build()
     }
 
+    @WeatherApiRetrofit
     @Provides
     @Singleton
     fun provideWeatherApiRetrofit(gson: Gson): Retrofit {
@@ -109,22 +114,22 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOpenMeteoProvider(retrofit: Retrofit, gson: Gson) =
+    fun provideOpenMeteoProvider(@OpenMeteoRetrofit retrofit: Retrofit, gson: Gson) =
         OpenMeteoProvider(retrofit, gson)
 
     @Provides
     @Singleton
-    fun provideMetNorwayProvider(retrofit: Retrofit) =
+    fun provideMetNorwayProvider(@MetNorwayRetrofit retrofit: Retrofit) =
         MetNorwayProvider(retrofit)
 
     @Provides
     @Singleton
-    fun provideOpenWeatherProvider(retrofit: Retrofit) =
+    fun provideOpenWeatherProvider(@OpenWeatherRetrofit retrofit: Retrofit) =
         OpenWeatherProvider(retrofit)
 
     @Provides
     @Singleton
-    fun provideWeatherApiProvider(retrofit: Retrofit) =
+    fun provideWeatherApiProvider(@WeatherApiRetrofit retrofit: Retrofit) =
         WeatherApiProvider(retrofit)
 
     @Provides
@@ -143,6 +148,22 @@ object NetworkModule {
         return registry
     }
 }
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class OpenMeteoRetrofit
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class MetNorwayRetrofit
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class OpenWeatherRetrofit
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class WeatherApiRetrofit
 
 @Module
 @InstallIn(SingletonComponent::class)
