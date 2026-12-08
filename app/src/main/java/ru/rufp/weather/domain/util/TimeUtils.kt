@@ -7,9 +7,9 @@ import kotlin.math.*
  * Хелпер для поиска ближайшей HourPoint в радиусе windowMinutes минут.
  */
 fun List<HourPoint>.nearestAt(targetTime: Long, windowMinutes: Long = 90): HourPoint? {
-    val windowMs = windowMinutes * 60 * 1000
-    return this.minByOrNull { abs(it.time * 1000 - targetTime) }
-        .takeIf { it != null && abs(it.time * 1000 - targetTime) <= windowMs }
+    val windowSec = windowMinutes * 60
+    return this.minByOrNull { abs(it.time - targetTime) }
+        .takeIf { it != null && abs(it.time - targetTime) <= windowSec }
 }
 
 /**
