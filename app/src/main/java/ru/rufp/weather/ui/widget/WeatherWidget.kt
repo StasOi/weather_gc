@@ -6,19 +6,15 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.provideContent
 import kotlinx.coroutines.flow.firstOrNull
 import ru.rufp.weather.R
-import ru.rufp.weather.data.repository.CachedForecast
 import ru.rufp.weather.data.repository.ForecastRepository
 
 class WeatherWidget : GlanceAppWidget() {
 
-    override suspend fun provideGlance(
-        context: Context,
-        id: GlanceId
-    ) {
-        provideContent {
-            val repository = getRepository(context)
-            val cached = repository.getCachedForecast().firstOrNull()
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
+        val repository = getRepository(context)
+        val cached = repository.getCachedForecast().firstOrNull()
 
+        provideContent {
             if (cached == null) {
                 WidgetContent(
                     location = context.getString(R.string.widget_no_data),
@@ -65,10 +61,11 @@ class WeatherWidget : GlanceAppWidget() {
     private fun getRepository(context: Context): ForecastRepository {
         val entryPoint = dagger.hilt.android.EntryPointAccessors.fromApplication(
             context.applicationContext,
-            WeatherWidgetReceiver.WidgetRepositoryEntryPoint::class.java
+            WidgetRepositoryEntryPoint::class.java
         )
         return entryPoint.forecastRepository()
     }
+
     private fun formatTime(epochSeconds: Long): String {
         val h = (epochSeconds / 3600) % 24
         val m = (epochSeconds % 3600) / 60
