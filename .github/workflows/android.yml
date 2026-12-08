@@ -84,8 +84,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG=${{ github.ref_name }}
-          gh release create "$TAG" \
-            --generate-notes \
-            --clobber \
-            app/build/outputs/apk/release/*.apk \
-            app/build/outputs/apk/release/*.apk.sha256
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" \
+              --clobber \
+              app/build/outputs/apk/release/*.apk \
+              app/build/outputs/apk/release/*.apk.sha256
+          else
+            gh release create "$TAG" \
+              --generate-notes \
+              app/build/outputs/apk/release/*.apk \
+              app/build/outputs/apk/release/*.apk.sha256
+          fi
