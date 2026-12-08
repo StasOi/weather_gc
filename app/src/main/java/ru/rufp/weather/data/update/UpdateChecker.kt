@@ -140,22 +140,20 @@ class UpdateChecker(
 
                 try {
                     body.byteStream().use { input ->
-                        file.sink().buffer().use { output ->
-                            val source = input.buffer()
+                        file.outputStream().use { output ->
                             var total = 0L
-                            var hashAccum = ByteArray(0)
                             val buffer = ByteArray(8192)
                             var bytes: Int
-                            while (source.read(buffer).also { bytes = it } != -1) {
+                            while (input.read(buffer).also { bytes = it } != -1) {
                                 output.write(buffer, 0, bytes)
                                 md.update(buffer, 0, bytes)
                                 total += bytes
                                 callback.onProgress(total, contentLength)
                             }
-                            hashAccum = md.digest()
                         }
                     }
 
+                    val hashAccum = md.digest()
                     val actualSha256 = hashAccum.joinToString("") { "%02x".format(it) }
                     if (expectedSha256 != null && actualSha256 != expectedSha256) {
                         file.delete()
@@ -172,7 +170,7 @@ class UpdateChecker(
         })
     }
 
-    fun interface DownloadCallback {
+    interface DownloadCallback {
         fun onProgress(bytesWritten: Long, total: Long)
         fun onComplete(file: java.io.File)
         fun onError(code: Int)
@@ -183,7 +181,7 @@ class UpdateChecker(
  * Хранение информации об обновлении.
  */
 class UpdateStorage(context: Context) {
-    private val dataStore: DataStore<Preferences> = context.preferencesDataStore("update_prefs")
+    private val dataStore: DataStore<Preferences> = context.updateDataStore
     private val UPDATE_INFO_KEY = stringPreferencesKey("update_info")
 
     private val gson = Gson()
@@ -216,10 +214,7 @@ class UpdateStorage(context: Context) {
     }
 }
 
-private fun Context.preferencesDataStore(name: String): DataStore<Preferences> {
-    val delegate = androidx.datastore.preferences.preferencesDataStore(name)
-    return delegate.getValue(this, ::preferencesDataStore)
-}
+private val Context.updateDataStore: DataStore<Preferences> by preferencesDataStore("update_prefs")
 
 data class UpdateInfo(
     val version: String,

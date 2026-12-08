@@ -69,7 +69,6 @@ class WeatherWidget : GlanceAppWidget() {
         )
         return entryPoint.forecastRepository()
     }
-
     private fun formatTime(epochSeconds: Long): String {
         val h = (epochSeconds / 3600) % 24
         val m = (epochSeconds % 3600) / 60

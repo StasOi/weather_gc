@@ -41,9 +41,9 @@ class HourlyInterpolator {
 
             if (prev != null && next == null) {
                 result.add(prev)
-            } else if (prev == null) {
-                result.add(next!!)
-            } else {
+            } else if (prev == null && next != null) {
+                result.add(next)
+            } else if (prev != null && next != null) {
                 val fraction = (hour - prev.time).toDouble() / (next.time - prev.time)
                 result.add(interpolatePoint(prev, next, fraction))
             }

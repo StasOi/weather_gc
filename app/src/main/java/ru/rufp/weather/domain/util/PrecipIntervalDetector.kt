@@ -28,7 +28,7 @@ object PrecipIntervalDetector {
         if (activeIndices.isEmpty()) return null
 
         // Группируем непрерывные прогоны (разрыв > 1 часа)
-        val runs = mutableListOf<MutableList<Int>>()
+        val runs = mutableListOf<List<Int>>()
         var currentRun = mutableListOf(activeIndices[0])
 
         for (i in 1 until activeIndices.size) {
@@ -42,7 +42,7 @@ object PrecipIntervalDetector {
                 currentRun.add(currIdx)
             }
         }
-        runs.add(currentRun)
+        runs.add(currentRun.toList())
 
         // Берём самый длинный
         val longestRun = runs.maxByOrNull { it.size } ?: return null

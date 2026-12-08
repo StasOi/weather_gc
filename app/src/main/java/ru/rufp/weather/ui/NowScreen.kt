@@ -164,7 +164,7 @@ fun NowScreen(viewModel: MainViewModel) {
 }
 
 @Composable
-fun HeroBlock(forecast: ru.rufp.weather.domain.model.AggregatedForecast, viewModel: MainViewModel) {
+fun HeroBlock(forecast: ru.rufp.weather.data.repository.CachedForecast, viewModel: MainViewModel) {
     val currentHour = forecast.hours.firstOrNull { it.time >= System.currentTimeMillis() / 1000 }
         ?: forecast.hours.firstOrNull() ?: return
 
@@ -241,7 +241,7 @@ fun PrecipIntervalText(interval: PrecipInterval, viewModel: MainViewModel) {
 }
 
 @Composable
-fun ConditionTiles(forecast: ru.rufp.weather.domain.model.AggregatedForecast, viewModel: MainViewModel) {
+fun ConditionTiles(forecast: ru.rufp.weather.data.repository.CachedForecast, viewModel: MainViewModel) {
     val currentHour = forecast.hours.firstOrNull { it.time >= System.currentTimeMillis() / 1000 }
         ?: forecast.hours.firstOrNull() ?: return
 

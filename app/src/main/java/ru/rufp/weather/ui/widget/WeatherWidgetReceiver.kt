@@ -1,5 +1,6 @@
 package ru.rufp.weather.ui.widget
 
+import androidx.glance.appwidget.GlanceAppWidget
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
@@ -9,7 +10,7 @@ import ru.rufp.weather.data.repository.ForecastRepository
  * GlanceAppWidget receiver для виджета 4x1.
  * Переживает перезагрузку устройства (RECEIVE_BOOT_COMPLETED).
  */
-class WeatherWidgetReceiver : androidx.glance.appwidget.GlanceAppWidgetReceiver() {
+class WeatherWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = WeatherWidget()
 }
 
